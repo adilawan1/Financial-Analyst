@@ -168,9 +168,10 @@ export default function Home() {
       </motion.header>
 
       {/* ── Bento Grid ── */}
-      <div className="flex-1 overflow-hidden grid gap-4 p-4"
+      <div
+        className="flex-1 overflow-hidden grid gap-3 p-4"
         style={{
-          gridTemplateColumns: "280px 1fr 300px",
+          gridTemplateColumns: "minmax(0, 260px) 1fr minmax(0, 272px)",
           gridTemplateRows: "auto 1fr",
         }}
       >
@@ -179,7 +180,7 @@ export default function Home() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1, duration: 0.35 }}
-          className="grid grid-cols-1 gap-3"
+          className="grid grid-cols-1 gap-3 min-w-0"
         >
           <StatBadge
             icon={FileText}
@@ -208,7 +209,7 @@ export default function Home() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15, duration: 0.35 }}
-          className="bento-card p-4 overflow-y-auto"
+          className="bento-card p-4 overflow-y-auto min-w-0"
         >
           <div className="flex items-center gap-2 mb-4">
             <div className="w-6 h-6 rounded-lg bg-[rgba(99,102,241,0.12)] border border-[rgba(99,102,241,0.2)] flex items-center justify-center">
@@ -258,7 +259,7 @@ export default function Home() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.35 }}
-          className="row-span-2 flex flex-col gap-4 overflow-hidden"
+          className="row-span-2 flex flex-col gap-4 overflow-hidden min-w-0"
         >
           <div className="flex items-center gap-2 flex-shrink-0">
             <div className="w-6 h-6 rounded-lg bg-[rgba(6,182,212,0.12)] border border-[rgba(6,182,212,0.2)] flex items-center justify-center">

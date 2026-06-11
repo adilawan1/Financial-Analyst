@@ -190,7 +190,13 @@ body {
   animation: shimmer 1.8s linear infinite;
 }
 
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 /* ─── Glow ring on focus ────────────────────────────────────────────────── */
 .glow-ring:focus-within {
   box-shadow: 0 0 0 2px var(--accent);
+  border-color: rgba(99, 102, 241, 0.5);
 }

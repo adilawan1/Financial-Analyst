@@ -43,7 +43,7 @@ export function ChatBubble({ message, onExportPdf }: Props) {
 
       {/* Bubble */}
       <div
-        className="flex-1 max-w-[88%] rounded-2xl px-4 py-3"
+        className="min-w-0 max-w-[88%] rounded-2xl px-4 py-3.5"
         style={{
           background: isUser
             ? "linear-gradient(135deg, rgba(99,102,241,0.18), rgba(139,92,246,0.12))"
