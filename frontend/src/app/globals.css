@@ -1,0 +1,196 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #080b14;
+  --bg-card: #0d1120;
+  --bg-elevated: #161927;
+  --border-dim: #1e2233;
+  --border-bright: #2d3356;
+  --accent: #6366f1;
+  --accent-dim: rgba(99, 102, 241, 0.12);
+  --cyan: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* prevent page scroll; panels scroll internally */
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ─── Markdown prose rendered in chat bubbles ───────────────────────────── */
+.prose-dark {
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+.prose-dark h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+  color: #fff;
+}
+.prose-dark h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0.45rem;
+  color: #e2e8f0;
+  border-bottom: 1px solid var(--border-dim);
+  padding-bottom: 4px;
+}
+.prose-dark h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.4rem;
+  color: #cbd5e1;
+}
+.prose-dark p {
+  margin: 0 0 0.6rem;
+}
+.prose-dark ul,
+.prose-dark ol {
+  margin: 0.4rem 0 0.7rem 1.4rem;
+}
+.prose-dark li {
+  margin: 0.2rem 0;
+}
+.prose-dark strong {
+  color: #f1f5f9;
+}
+.prose-dark em {
+  color: var(--text-muted);
+}
+.prose-dark code {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+}
+.prose-dark pre {
+  background: #0d1120;
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 0.6rem 0 1rem;
+}
+.prose-dark pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+}
+.prose-dark table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.83rem;
+}
+.prose-dark th {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  padding: 7px 12px;
+  border: 1px solid var(--border-bright);
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.prose-dark td {
+  padding: 6px 12px;
+  border: 1px solid var(--border-dim);
+  color: var(--text-muted);
+}
+.prose-dark tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+.prose-dark blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0.6rem 0;
+}
+.prose-dark hr {
+  border: none;
+  border-top: 1px solid var(--border-dim);
+  margin: 1rem 0;
+}
+
+/* ─── Bento card base ───────────────────────────────────────────────────── */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at top left,
+    rgba(99, 102, 241, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Loading shimmer ───────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ─── Glow ring on focus ────────────────────────────────────────────────── */
+.glow-ring:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}

@@ -1,0 +1,35 @@
+# Core framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+aiofiles==24.1.0
+
+# LangChain (model-agnostic core)
+langchain==0.3.15
+langchain-core==0.3.31
+langchain-community==0.3.15
+
+# LLM Providers – install only what you need
+langchain-groq==0.2.3
+langchain-openai==0.3.1          # also covers OpenAI-compatible 3rd-party APIs
+# langchain-anthropic==0.3.0     # uncomment for Claude
+
+# Excel processing
+pandas==2.2.3
+openpyxl==3.1.5
+numpy==2.2.1
+tabulate==0.9.0
+xlrd==2.0.1
+
+# PDF generation (pure-Python, no system GTK/Cairo needed)
+xhtml2pdf==0.2.16
+jinja2==3.1.5
+markdown==3.7
+reportlab>=4.2.5   # pulled in by xhtml2pdf; listed explicitly for clarity
+
+# Retry / resilience
+tenacity==9.0.0
+
+# Utilities
+python-dotenv==1.0.1
